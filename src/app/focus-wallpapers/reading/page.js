@@ -1,3 +1,4 @@
+import { wallpapers } from "@/data/wallpapers";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -7,14 +8,8 @@ export const metadata = {
     "  Calm wallpapers designed to keep text and content as the primary focus.",
 };
 
-const wallpapers = [
-  {
-    id: "reading-01",
-    src: "/wallpapers/reading/reading1.png",
-  },
-];
-
 export default function ReadingPage() {
+  const readingWallpaper = wallpapers.filter((w) => w.category === "reading")
   return (
     <main className="min-h-screen bg-black  text-zinc-100 px-6 py-16">
       <div className="max-w-6xl mx-auto">
@@ -25,7 +20,7 @@ export default function ReadingPage() {
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-          {wallpapers.map((wp) => (
+          {readingWallpaper.map((wp) => (
             <Link
               key={wp.id}
               href={`/download/${wp.id}`}

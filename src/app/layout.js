@@ -47,12 +47,21 @@ export default function RootLayout({ children }) {
             >
               Reading
             </Link>
-            <Link href="/about-focus" className="hover:text-zinc-200 transition">
+            <Link
+              href="/about-focus"
+              className="hover:text-zinc-200 transition"
+            >
               About
             </Link>
           </nav>
         </header>
         {children}
+
+        <footer className="border-t border-zinc-900 mt-24">
+          <div className="max-w-6xl mx-auto px-6 py-6 text-sm text-zinc-500 flex justify-center">
+            Designed with focus in mind. No tracking. No noise.
+          </div>
+        </footer>
       </body>
     </html>
   );

@@ -1,42 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-
-const wallpapers = {
-  "deep-work-01": {
-    title: "Deep Work Wallpaper",
-    src: "/wallpapers/deep-work/wall1.jpg",
-    description: [
-      "Dark tones reduce visual stimulation and eye fatigue.",
-      "Soft gradients avoid sharp contrast that pulls attention.",
-      "Designed to stay unnoticed while you focus on meaningful work.",
-    ],
-  },
-  "coding-01": {
-    title: "Coding Focus Wallpaper",
-    src: "/wallpapers/coding/code1.png",
-    description: [
-      "Balanced dark tones reduce eye fatigue during long coding sessions.",
-      "Low visual noise helps maintain concentration on code.",
-      "Designed to support extended screen time without distraction.",
-    ],
-  },
-  "reading-01": {
-    title: "Reading Focus Wallpaper",
-    src: "/wallpapers/reading/reading1.png",
-    description: [
-      "Soft gradients prevent harsh contrast while reading.",
-      "Dark backgrounds keep attention on text-heavy content.",
-      "Created to stay unnoticed during focused reading.",
-    ],
-  },
-};
+import { wallpapers } from "@/data/wallpapers";
 
 export default async function DownloadPage({ params }) {
   const { slug } = await params;
 
-  const wallpaper = wallpapers[slug];
+  const wallpaper = wallpapers.find(w => w.id === slug);
   if (!wallpaper) return notFound();
+
+  console.log
 
   return (
     <main className="min-h-screen bg-black  text-zinc-100 px-6 py-16">
@@ -53,7 +26,7 @@ export default async function DownloadPage({ params }) {
           <h1 className="text-3xl font-semibold mb-6">{wallpaper.title}</h1>
 
           <ul className="text-zinc-400 space-y-3 mb-8">
-            {wallpaper.description.map((line, i) => (
+            {wallpaper.why.map((line, i) => (
               <li key={i}>• {line}</li>
             ))}
           </ul>

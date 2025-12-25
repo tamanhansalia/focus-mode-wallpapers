@@ -1,12 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-
-const wallpapers = [
-  {
-    id: "coding-01",
-    src: "/wallpapers/coding/code1.png",
-  },
-];
+import { wallpapers } from "@/data/wallpapers";
 
 export const metadata = {
   title: "Coding Focus Wallpapers",
@@ -15,6 +9,9 @@ export const metadata = {
 };
 
 export default function CodingPage() {
+  const codingWallpapers = wallpapers.filter(
+    ((w) => w.category === "coding")
+  )
   return (
     <main className="min-h-screen bg-black  text-zinc-100 px-6 py-16">
       <div className="max-w-6xl mx-auto">
@@ -25,7 +22,7 @@ export default function CodingPage() {
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-          {wallpapers.map((wp) => (
+          {codingWallpapers.map((wp) => (
             <Link
               key={wp.id}
               href={`/download/${wp.id}`}
